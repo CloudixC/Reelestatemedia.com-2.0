@@ -97,6 +97,8 @@ h1,h2{text-wrap:balance}
 .views small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .views small i{font-style:normal}
 .vgain{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--sage2)}
+.veng{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:13px;color:var(--mute)}
+.veng b{font-weight:600;color:var(--cream);font-variant-numeric:tabular-nums}
 .igb{margin-top:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:11px 20px;border-radius:999px;border:1px solid rgba(244,239,228,.4);color:var(--cream);font-size:14px;font-weight:600}
 .igb:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
 .fig{display:inline-flex;align-items:center;gap:8px;color:var(--sage);min-height:28px}
@@ -476,6 +478,7 @@ footer .f a.fc:hover{color:var(--cream)}
     <div class="views" id="views">
       <div class="vrow"><b data-total>511,833</b><span>views</span></div>
       <small>across Instagram, on <i data-count>133</i> reels we have shot and edited</small>
+      <span class="veng" id="veng"><span><b data-eng="likes">6,514</b> likes</span><span><b data-eng="comments">1,117</b> comments</span><span><b data-eng="shares">828</b> shares</span><span><b data-eng="reposts">352</b> reposts</span></span>
       <span class="vgain" id="vgain" hidden></span>
       <a class="igb" href="https://www.instagram.com/thereelestatemedia/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg><span>Follow @thereelestatemedia</span></a>
     </div>
@@ -1140,6 +1143,7 @@ footer .f a.fc:hover{color:var(--cream)}
     fetch(HUB+'proof.json',{cache:'no-cache'}).then(j).then(function(now){
       if(!now||!now.reels)return;var RR=now.reels,t=0,n=0;
       Object.keys(RR).forEach(function(k){var v=(RR[k]&&RR[k].views)||0;if(v>0){t+=v;n++;VW[k]=v;}});
+      (function(){var E={likes:0,comments:0,shares:0,reposts:0},any=false;Object.keys(RR).forEach(function(k){var r=RR[k]||{};for(var f in E){if(r[f]>0){E[f]+=r[f];any=true;}}});if(any)[].forEach.call(document.querySelectorAll('#veng [data-eng]'),function(b){var f=b.getAttribute('data-eng');if(E[f]>0)b.textContent=vfmt(E[f]);});})();
       if(state.profile&&!$('hub').hidden&&LIB.some(function(x){return x.ig;}))rows();
       if(t>0&&!vrolled){vtarget=t;vb.textContent=vfmt(t);document.querySelector('#views [data-count]').textContent=n;}
       vsettled=true;vroll();
