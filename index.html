@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;family=Montserrat:wght@800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@800&amp;display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a streaming-style profile picker opens onto a floating dark panel over a wall of our own reels; cream bands carry packages. */
 :root{
@@ -513,6 +513,24 @@ footer .f a.fc:hover{color:var(--cream)}
 .wkc figcaption{font-size:13px;color:var(--mute);text-align:center}
 @media(max-width:860px){.abp{padding:44px 16px 0}.wk{padding:56px 16px 72px}.wk .hd{padding-top:40px}.wkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wkc .lg{height:104px;padding:16px 18px}}
 @media(prefers-reduced-motion:no-preference){.abp>*,.wkc{animation:tileup .9s cubic-bezier(.2,.7,.15,1) backwards}}
+
+/* ---------- the film at the top of The Screening Room ---------- */
+#adsec{padding:104px 40px 8px}
+#adsec + .show{padding-top:56px}
+.adin{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:64px}
+.adtx{flex:0 1 420px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.adtx .eyebrow{color:var(--sage)}
+.adtx h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08;margin:0}
+.adtx p{color:var(--mute);margin:0;max-width:38ch;line-height:1.65}
+.adtx .btn{margin:6px 0 0}
+.adv{position:relative;flex:0 0 auto;height:min(76vh,680px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.55);container-type:inline-size;cursor:pointer}
+.adv video{width:100%;height:100%;object-fit:cover;display:block}
+.adn{position:absolute;left:0;right:0;top:41.4%;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1;opacity:0;pointer-events:none;font-variant-numeric:tabular-nums}
+.adn b{display:block;font-weight:700;font-size:15.8cqw;letter-spacing:-.02em}
+.adn span{display:block;font-weight:600;font-size:8.3cqw;margin-top:3.6cqw;letter-spacing:-.01em}
+#adsnd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:999px;background:rgba(10,15,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);font:600 13px var(--body);min-height:40px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+#adsnd:hover{background:rgba(10,15,12,.9)}
+@media(max-width:860px){#adsec{padding:76px 16px 0}#adsec + .show{padding-top:28px}.adin{flex-direction:column-reverse;gap:22px}.adv{height:auto;width:min(100%,360px)}.adtx{flex:0 0 auto;align-items:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -621,6 +639,21 @@ footer .f a.fc:hover{color:var(--cream)}
 </section>
 
 <div id="hub" hidden>
+  <section id="adsec" hidden aria-label="Reel Estate Media film">
+    <div class="adin">
+      <div class="adtx">
+        <span class="eyebrow">Welcome to The Screening Room</span>
+        <h2 class="serif">Yours is next.</h2>
+        <p>Everything here was filmed and edited by us for agents, brokerages and builders across the GTA. Watch the film, then press play on any reel below.</p>
+        <a class="btn cream" href="#book" data-nav="book">Book a shoot</a>
+      </div>
+      <div class="adv" id="advw">
+        <video id="adv" playsinline muted loop preload="metadata" poster="media/ad/seen.jpg" src="media/ad/seen.mp4" disablepictureinpicture></video>
+        <div class="adn" id="adn" aria-hidden="true"><b></b><span>times.</span></div>
+        <button type="button" id="adsnd" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg><span>Tap for sound</span></button>
+      </div>
+    </div>
+  </section>
   <section class="show" aria-label="Reel showcase">
     <div class="wall" id="hwall" aria-hidden="true"></div>
     <div class="veil" aria-hidden="true"></div>
@@ -1046,7 +1079,7 @@ footer .f a.fc:hover{color:var(--cream)}
       if(on&&!open&&!reduce&&!$('hub').hidden){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else{v.pause();}});
     now();}
   function pick(i){if(state.active!==i){state.active=i;sync();}}
-  function hub(k){var p=P[k];state.profile=k;state.active=Math.min(3,Math.floor((p.strip.length-1)/2));state.cat='';state.q='';$('q').value='';
+  function hub(k){var p=P[k];state.profile=k;adshow(k==='all');state.active=Math.min(3,Math.floor((p.strip.length-1)/2));state.cat='';state.q='';$('q').value='';
     document.querySelectorAll('[data-mark]').forEach(function(el){paintMark(el,p);});
     document.querySelectorAll('[data-label]').forEach(function(el){el.textContent=p.label;});
     if(p.agent){var host=hostOf(k);p.rates=host?P[host].rates:null;p.dls=host?P[host].dls:null;p.dl=!!host;p.pk=host?'Your packages':'Packages';}
@@ -1286,6 +1319,22 @@ footer .f a.fc:hover{color:var(--cream)}
     vb.setAttribute('aria-label',to);vb.innerHTML=html;
     requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(vb.querySelectorAll('.odr'),function(r){r.style.transform='translateY(-'+r.getAttribute('data-s')+'em)';});});});
     setTimeout(vdone,longest*1000+250);}
+
+  /* ---------- the film: plays muted when in view; the view count is drawn live over the wall (29.5s to 35s) ---------- */
+  var adv=$('adv'),adn=$('adn'),adOn=false,adSeen=false,adRaf=0,AD0=29.47,AD1=34.57;
+  function adnum(){var t=adv.currentTime,o=0;
+    if(t>=AD0&&t<AD1+0.5){o=Math.min(1,(t-AD0)/0.6)*(1-Math.max(0,Math.min(1,(t-AD1)/0.5)));
+      var v=vfmt(vtarget);if(adn.firstChild.textContent!==v)adn.firstChild.textContent=v;}
+    adn.style.opacity=o;if(!adv.paused)adRaf=requestAnimationFrame(adnum);}
+  adv.addEventListener('play',function(){cancelAnimationFrame(adRaf);adRaf=requestAnimationFrame(adnum);});
+  adv.addEventListener('seeked',adnum);
+  function adplay(){if(adOn&&adSeen&&!$('hub').hidden){var p=adv.play();if(p&&p.catch)p.catch(function(){});}else adv.pause();}
+  function adshow(on){adOn=on;$('adsec').hidden=!on;if(!on){adv.pause();}else adplay();}
+  function admute(m){adv.muted=m;$('adsnd').setAttribute('aria-pressed',m?'false':'true');$('adsnd').lastChild.textContent=m?'Tap for sound':'Sound on';}
+  $('advw').addEventListener('click',function(){admute(!adv.muted);if(adv.paused)adplay();});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){adSeen=es[0].isIntersecting&&es[0].intersectionRatio>=0.35;adplay();},{threshold:[0,0.35,0.6]}).observe($('advw'));}else{adSeen=true;}
+  document.addEventListener('play',function(e){if(e.target!==adv&&e.target.tagName==='VIDEO'&&!e.target.muted){admute(true);}},true);
+  window.addEventListener('hashchange',function(){setTimeout(function(){if($('hub').hidden||state.profile!=='all')adv.pause();},0);});
   function vgain(g){if(g>0){$('vgain').textContent='+'+vfmt(g)+' in the last 24 hours';$('vgain').hidden=false;}}
   if(Date.now()-BAKED.at<40*HR)vgain(BAKED.g);
   (function(){
