@@ -282,8 +282,8 @@ dialog#player::backdrop{background:#050806}
 @media(max-width:860px){
   #picker header,#login header{padding:18px 20px}
   #picker .wall{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
-  .tile .sq{width:min(132px,36vw);height:min(132px,36vw);font-size:42px;border-radius:16px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}.tile{min-width:0}
+  .tile .sq{width:100%;max-width:132px;height:auto;aspect-ratio:1;font-size:38px;border-radius:16px}
   .tile{font-size:14px}
   .pick{justify-content:flex-start;padding-top:8vh}
   .views{margin-top:32px}
@@ -800,7 +800,7 @@ footer .f a.fc:hover{color:var(--cream)}
     badge:'All videos',pk:'Packages',book:'Your listing, next on the wall.',second:'Book a shoot',first:'Everything we have made'},keysOf(function(){return true;}));
   var ORDER=['skyway','pinnacle','solo','all'];
   /* a page for each agent: reelestatemedia.com/#zain-merchant. Open to everyone, like the reels themselves. */
-  var AG={},TAKEN={profiles:1,book:1,packages:1,library:1,about:1};
+  var AG={},TAKEN={partner:1,profiles:1,book:1,packages:1,library:1,about:1};
   LIB.forEach(function(x){var r=R[x.k];if(!r.as||P[r.as]||TAKEN[r.as])return;(AG[r.as]=AG[r.as]||{name:x.a,co:CO[x.co]||x.co,home:x.co==='S'?'skyway':x.co==='P'?'pinnacle':'solo',keys:[]}).keys.push(x.k);});
   Object.keys(AG).forEach(function(s){var a=AG[s],ini=a.name.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
     profile(s,{label:a.name,mark:ini,bg:'#141C18',fg:'#F4EFE4',line:'#3B4A43',locked:false,dl:false,agent:true,home:'All reels',
@@ -821,9 +821,12 @@ footer .f a.fc:hover{color:var(--cream)}
   wall($('pwall'),72); wall($('hwall'),50);
 
   /* ---------- picker ---------- */
-  $('tiles').innerHTML=ORDER.map(function(k){var p=P[k];
+  var LIBS=['skyway','pinnacle'],PARTNER={label:'Partner sign-in',note:'PRIVATE LIBRARY',bg:'#000',fg:'#F4EFE4',line:'#2B3832',locked:true,
+    mark:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>'};
+  function mine(){return LIBS.filter(function(l){return unlocked[l];})[0]||'';}   // the office library this visitor has open, if any
+  $('tiles').innerHTML=['partner','solo','all'].map(function(k){var p=P[k]||PARTNER;
     return '<a class="tile" href="#'+k+'"><span class="sq" style="background:'+p.bg+';color:'+p.fg+';border-color:'+p.line+'">'+
-      (k==='all'?'<img alt="" src="'+M+p.tile+'.jpg">':'')+(p.logo?'<img class="lg" alt="'+esc(p.label)+' logo" src="'+M+p.logo+'">':'<span>'+p.mark+'</span>')+(p.locked?LOCK:'')+'</span><span>'+esc(p.label)+'</span><small>'+p.note+'</small></a>';
+      (k==='all'?'<img alt="" src="'+M+p.tile+'.jpg">':'')+(p.logo?'<img class="lg" alt="'+esc(p.label)+' logo" src="'+M+p.logo+'">':'<span>'+p.mark+'</span>')+(p.locked&&P[k]?LOCK:'')+'</span><span>'+esc(p.label)+'</span><small>'+p.note+'</small></a>';
   }).join('');
 
   /* ---------- hub ---------- */
@@ -947,7 +950,7 @@ footer .f a.fc:hover{color:var(--cream)}
   function agopen(on){var pn=$('agp'),b=$('agb');if(!pn)return;pn.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');
     if(on){$('agq').value='';aglist('');if(window.matchMedia('(hover:hover)').matches)$('agq').focus();}}
   var back2=null;   // the agent page to return to after signing in from it
-  document.querySelectorAll('.agsign').forEach(function(b){b.addEventListener('click',function(){back2=state.profile;track('signin-ask',state.profile);location.hash=AG[state.profile].home;});});
+  document.querySelectorAll('.agsign').forEach(function(b){b.addEventListener('click',function(){back2=state.profile;track('signin-ask',state.profile);location.hash='partner';});});
   $('abar').addEventListener('click',function(e){
     if(e.target.closest('#agb')){agopen($('agp').hidden);return;}if(e.target.closest('.agp a'))agopen(false);});
   $('abar').addEventListener('input',function(e){if(e.target.id==='agq')aglist(e.target.value);});
@@ -965,8 +968,13 @@ footer .f a.fc:hover{color:var(--cream)}
     if(!P[k]&&AKA[k]&&P[AKA[k]]){location.replace('#'+AKA[k]);return;}
     if(dlg&&dlg.open)shut();
     document.title=(P[k]?P[k].label+' | ':'')+'Reel Estate Media'+(P[k]?'':' | Real estate reels, listing video and photos in the GTA');
+    if(k==='partner'||(P[k]&&P[k].locked&&!unlocked[k])){
+      if(mine()){location.replace('#'+mine());return;}
+      if(k!=='partner'){location.replace('#partner');return;}
+      var lm=$('lmark');lm.classList.remove('lg');lm.style.background='#000';lm.style.color='#F4EFE4';lm.innerHTML=PARTNER.mark.replace(/40/g,'22');
+      $('llabel').textContent='Partner brokerages';$('lblur').src=M+P.all.tile+'.jpg';$('signform').setAttribute('data-k','partner');
+      document.title='Partner sign-in | Reel Estate Media';show('login');if(seen!=='login'){seen='login';track('view','login');}return;}
     if(P[k]){var p=P[k];
-      if(p.locked&&!unlocked[k]){paintLogo($('lmark'),p);$('llabel').textContent=p.label;$('lblur').src=M+p.tile+'.jpg';$('signform').setAttribute('data-k',k);show('login');if(seen!=='login:'+k){seen='login:'+k;track('view',seen);}return;}
       if(sb&&p.locked&&!p.own&&!p.loading){p.loading=true;var fin=function(){p.loading=false;p.own=true;route();};library(k).then(fin,fin);return;}
       var hk=p.agent&&hostOf(k);   // an agent page opened by a signed-in office: fetch that office's rates and originals first
       if(hk&&sb&&!P[hk].own){if(!P[hk].loading){P[hk].loading=true;var fin2=function(){P[hk].loading=false;P[hk].own=true;route();};library(hk).then(fin2,fin2);}return;}
@@ -1002,7 +1010,7 @@ footer .f a.fc:hover{color:var(--cream)}
         P[k].rows[0].priv=true;});});}
   function enter(k){if(back2&&AG[back2]&&AG[back2].home===k){k=back2;}back2=null;if(location.hash==='#'+k)route();else location.hash=k;}
   $('signform').addEventListener('submit',function(e){e.preventDefault();var k=this.getAttribute('data-k');lerr('');
-    if(!sb){unlocked[k]=true;$('lemail').value='';$('lpass').value='';enter(k);return;}
+    if(!sb){if(k==='partner'){LIBS.forEach(function(l){unlocked[l]=true;});k=back2&&AG[back2]?AG[back2].home:LIBS[0];}else unlocked[k]=true;$('lemail').value='';$('lpass').value='';enter(k);return;}
     var em=$('lemail').value.trim(),pw=$('lpass').value,down='We could not reach the sign-in service. Check your connection and try again.';
     if(recover){if(pw.length<8){lerr('Choose a password of at least 8 characters.');return;}
       busy(true);sb.auth.updateUser({password:pw}).then(function(r){
@@ -1017,7 +1025,7 @@ footer .f a.fc:hover{color:var(--cream)}
       $('lpass').value='';
       return members().then(function(l){busy(false);
         if(unlocked[k]){track('signin',k);enter(k);return;}
-        if(l.length){enter(l[0]);return;}
+        if(l.length){track('signin',l[0]);enter(l[0]);return;}
         lerr('This account is not set up for a library yet. Ask your office admin, or contact us.');$('signout').hidden=true;return sb.auth.signOut();});
     }).catch(function(){busy(false);lerr(down);});});
   $('lforgot').addEventListener('click',function(){lerr('');var n=$('lnote');
