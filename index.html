@@ -350,7 +350,7 @@ dialog#player::backdrop{background:#050806}
 .card .g a,.pi p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(244,239,228,.3);text-underline-offset:3px}
 .card .g a:hover,.pi p a:hover{color:var(--cream)}
 .card .vw{font-size:12px;color:var(--sage)}
-#about{padding:0 40px 88px}
+#contact{padding:0 40px 88px}
 .ab{max-width:1160px;margin:0 auto;border-top:1px solid var(--line);padding-top:56px;display:flex;flex-wrap:wrap;gap:36px 56px;justify-content:space-between}
 .ab .l{flex:1 1 440px;display:flex;flex-direction:column;gap:14px}
 .ab .eyebrow{color:var(--sage)}
@@ -363,7 +363,7 @@ dialog#player::backdrop{background:#050806}
 footer .f a.fc{color:var(--mute)}
 footer .f a.fc:hover{color:var(--cream)}
 #pnote{font-size:13px;color:#7A2E1E}
-@media(max-width:860px){#about{padding:0 16px 64px}.ab{padding-top:40px}}
+@media(max-width:860px){#contact{padding:0 16px 64px}.ab{padding-top:40px}}
 
 /* ---------- agent menu: pick an agent from a list, or type a name ---------- */
 .abar{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-bottom:-24px}
@@ -460,9 +460,73 @@ footer .f a.fc:hover{color:var(--cream)}
 .tile:nth-child(n+5){animation-delay:1.07s}
 .pick .cta,.pick #views,.pick .igb,.pick .reach{animation:softup 1s cubic-bezier(.22,.7,.2,1) 1.35s backwards}
 @media(prefers-reduced-motion:reduce){.pick .kick,.pick h1,.pick .lead,.tile,.pick .cta,.pick #views,.pick .igb,.pick .reach{animation:none}}
+
+/* ---------- top menu ---------- */
+#tnav{position:fixed;top:0;left:0;right:0;z-index:60;height:60px;display:flex;align-items:center;gap:20px;padding:0 28px;background:rgba(10,15,12,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(35,48,42,.8)}
+#tnav .logo i{width:38px;height:18px}#tnav .logo b{font-size:14px}
+#tnav .links{display:flex;align-items:center;gap:4px;margin-left:auto}
+#tnav .links a{color:var(--mute);font:500 14px var(--body);padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
+#tnav .links a:hover,#tnav .links a.on{color:var(--cream)}
+#tnav .links a.tbook{background:var(--cream);color:var(--ink);font-weight:600;font-size:13px;padding:0 18px;min-height:38px;margin-left:8px}
+#tnav .links a.tbook:hover{background:#fff;color:var(--ink)}
+#tmenu{display:none;margin-left:auto;border:1px solid var(--line2);background:transparent;color:var(--cream);border-radius:999px;min-height:40px;padding:0 16px;font:600 13px var(--body);cursor:pointer;align-items:center;gap:8px}
+#picker,#login,#aboutpg{padding-top:60px}
+#picker header{display:none}
+.top .c,.top .r{display:none}
+#library,#packages,#how,#hubshow,#photos,#book,#faq,#contact{scroll-margin-top:72px}
+@media(max-width:1020px){
+  #tnav{padding:0 16px}
+  #tmenu{display:inline-flex}
+  #tnav .links{display:none;position:absolute;top:60px;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 18px;background:#0A0F0C;border-bottom:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  #tnav.open .links{display:flex}
+  #tnav .links a{min-height:48px;font-size:16px;padding:0 6px;border-radius:0;border-bottom:1px solid var(--line)}
+  #tnav .links a.tbook{margin:14px 0 0;min-height:48px;justify-content:center;border-radius:999px;border:0;font-size:15px}
+}
+@media(max-width:860px){.show{padding-top:72px}}
+/* ---------- about page ---------- */
+#aboutpg{min-height:100vh}
+.abp{max-width:1160px;margin:0 auto;padding:72px 40px 0}
+.abp .eyebrow{color:var(--sage)}
+.abp h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin:14px 0 0;max-width:22ch}
+.abp .cols{display:flex;flex-wrap:wrap;gap:36px 64px;margin-top:34px}
+.abp .cols .l{flex:1 1 460px;display:flex;flex-direction:column;gap:16px}
+.abp .cols p{color:var(--mute);max-width:60ch;line-height:1.7;margin:0;font-size:17px}
+.abp .ct{flex:0 1 320px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.abp .ct a{color:var(--cream);min-height:32px;display:inline-flex;align-items:center}
+.abp .ct a:hover{color:var(--sage)}
+.abp .ct span.n{font-size:13px;color:var(--mute);margin-top:8px}
+.abp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}.abp .acts .btn{margin:0}
+.wk{max-width:1160px;margin:0 auto;padding:80px 40px 96px}
+.wk .hd{border-top:1px solid var(--line);padding-top:56px;display:flex;flex-direction:column;gap:12px}
+.wk .eyebrow{color:var(--sage)}
+.wk h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin:0}
+.wk .hd p{color:var(--mute);max-width:60ch;margin:0;line-height:1.65}
+.wkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:34px}
+.wkc{margin:0;display:flex;flex-direction:column;gap:10px}
+.wkc .lg{height:128px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px 26px;background:#FFFDF8;border:1px solid var(--line)}
+.wkc .lg.dk{background:#0D1411}.wkc .lg.bk{background:#000}
+.wkc .lg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.wkc .lg b{font-family:var(--brand);font-weight:800;letter-spacing:.24em;font-size:20px;color:var(--ink2)}
+.wkc figcaption{font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:860px){.abp{padding:44px 16px 0}.wk{padding:56px 16px 72px}.wk .hd{padding-top:40px}.wkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wkc .lg{height:104px;padding:16px 18px}}
+@media(prefers-reduced-motion:no-preference){.abp>*,.wkc{animation:tileup .9s cubic-bezier(.2,.7,.15,1) backwards}}
 </style>
 </head>
 <body>
+
+<nav id="tnav" aria-label="Site">
+  <a class="logo" href="#profiles" aria-label="Reel Estate Media, home"><i aria-hidden="true"></i><b>REEL ESTATE MEDIA</b></a>
+  <button type="button" id="tmenu" aria-expanded="false" aria-controls="tlinks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+  <div class="links" id="tlinks">
+    <a href="#library" data-nav="library">Our work</a>
+    <a href="#packages" data-nav="packages">Packages</a>
+    <a href="#how" data-nav="how">How it works</a>
+    <a href="#photos" data-nav="photos">Photos</a>
+    <a href="#faq" data-nav="faq">FAQ</a>
+    <a href="#about" data-nav="about">About us</a>
+    <a class="tbook" href="#book" data-nav="book">Book a shoot</a>
+  </div>
+</nav>
 
 <!-- ============ WHO'S WATCHING ============ -->
 <section id="picker" hidden>
@@ -508,6 +572,51 @@ footer .f a.fc:hover{color:var(--cream)}
 </section>
 
 <!-- ============ LIBRARY (one per profile) ============ -->
+<!-- ============ ABOUT US ============ -->
+<section id="aboutpg" hidden>
+  <div class="abp">
+    <span class="eyebrow">About us</span>
+    <h1 class="serif">A media studio built for real estate.</h1>
+    <div class="cols">
+      <div class="l">
+        <p>Reel Estate Media shoots and edits for real estate agents, brokerages, builders and the businesses around them across the Greater Toronto Area: social reels, listing video and photos, property films, headshots and event recaps.</p>
+        <p>Every reel on this site is our own work, filmed and edited by us. You book online, we confirm by phone, and you review and download everything in your own Content Hub.</p>
+        <div class="acts"><a class="btn cream" href="#book" data-nav="book">Book a shoot</a><a class="btn ghost" href="#library" data-nav="library">See our work</a></div>
+      </div>
+      <div class="ct">
+        <span class="eyebrow">Get in touch</span>
+        <a href="tel:+14162576131">(416) 257-6131</a>
+        <a href="mailto:hello@reelestatemedia.com">hello@reelestatemedia.com</a>
+        <a href="https://www.instagram.com/thereelestatemedia/" target="_blank" rel="noopener">@thereelestatemedia on Instagram</a>
+        <span class="n">Serving Toronto, Mississauga, Brampton, Vaughan and the rest of the GTA.</span>
+      </div>
+    </div>
+  </div>
+  <div class="wk">
+    <div class="hd">
+      <span class="eyebrow">Who we have worked with</span>
+      <h2 class="serif">Brokerages, builders and brands we have filmed for.</h2>
+      <p>Logos belong to their owners and are shown to credit work we have done together.</p>
+    </div>
+    <div class="wkg">
+      <figure class="wkc"><div class="lg dk"><img src="media/logo-skyway.png" alt="RE/MAX Skyway logo" loading="lazy"></div><figcaption>RE/MAX Skyway</figcaption></figure>
+      <figure class="wkc"><div class="lg bk"><img src="media/logo-pinnacle.png" alt="Royal LePage Pinnacle logo" loading="lazy"></div><figcaption>Royal LePage Pinnacle</figcaption></figure>
+      <figure class="wkc"><div class="lg"><img src="media/clients/millennium.png" alt="RE/MAX Millennium logo" loading="lazy"></div><figcaption>RE/MAX Millennium</figcaption></figure>
+      <figure class="wkc"><div class="lg"><img src="media/clients/community.webp" alt="RE/MAX Community logo" loading="lazy"></div><figcaption>RE/MAX Community</figcaption></figure>
+      <figure class="wkc"><div class="lg"><img src="media/clients/miracle.png" alt="HomeLife Miracle logo" loading="lazy"></div><figcaption>HomeLife Miracle</figcaption></figure>
+      <figure class="wkc"><div class="lg dk"><img src="media/clients/pkc.webp" alt="PKC Law logo" loading="lazy"></div><figcaption>PKC Law</figcaption></figure>
+      <figure class="wkc"><div class="lg dk"><img src="media/clients/huis.png" alt="Huis Design Studio logo" loading="lazy"></div><figcaption>Huis Design Studio</figcaption></figure>
+      <figure class="wkc"><div class="lg"><img src="media/clients/mansoor.png" alt="Mansoor Law logo" loading="lazy"></div><figcaption>Mansoor Law</figcaption></figure>
+      <figure class="wkc"><div class="lg dk"><img src="media/clients/zeifmans.png" alt="Zeifmans logo" loading="lazy"></div><figcaption>Zeifmans</figcaption></figure>
+      <figure class="wkc"><div class="lg dk"><img src="media/clients/hallett.svg" alt="Hallett Homes logo" loading="lazy"></div><figcaption>Hallett Homes</figcaption></figure>
+      <figure class="wkc"><div class="lg"><img src="media/clients/rare.svg" alt="RARE Real Estate logo" loading="lazy"></div><figcaption>RARE Real Estate</figcaption></figure>
+      <figure class="wkc"><div class="lg"><img src="media/clients/arkfield.svg" alt="Arkfield logo" loading="lazy"></div><figcaption>Arkfield</figcaption></figure>
+      <figure class="wkc"><div class="lg"><b>CAIVAN</b></div><figcaption>Caivan</figcaption></figure>
+    </div>
+  </div>
+  <footer><div class="f"><span class="logo"><i aria-hidden="true"></i><b>REEL ESTATE MEDIA</b></span><span class="tag">WHERE LISTINGS GET REEL</span><span>Agent bookings and hubs run on <a href="https://thecontenthub.ca/" style="color:var(--sage)">The Content Hub</a></span></div></footer>
+</section>
+
 <div id="hub" hidden>
   <section class="show" aria-label="Reel showcase">
     <div class="wall" id="hwall" aria-hidden="true"></div>
@@ -684,13 +793,13 @@ footer .f a.fc:hover{color:var(--cream)}
     </div>
   </section>
 
-  <section id="about">
+  <section id="contact">
     <div class="ab">
       <div class="l">
         <span class="eyebrow">About us</span>
         <h2 class="serif">A media studio built for real estate.</h2>
-        <p>Reel Estate Media shoots and edits for real estate agents and brokerages across the Greater Toronto Area: social reels, listing video and photos, property films, headshots and event recaps. Our partner brokerages include Royal LePage Pinnacle and RE/MAX Skyway, and we work with independent agents the same way.</p>
-        <p>Every reel in this library is our own work, filmed and edited by us. You book online, we confirm by phone, and you review and download everything in your own Content Hub.</p>
+        <p>Reel Estate Media shoots and edits for real estate agents and brokerages across the Greater Toronto Area: social reels, listing video and photos, property films, headshots and event recaps. We work with partner brokerages and independent agents the same way.</p>
+        <p>Every reel in this library is our own work, filmed and edited by us. You book online, we confirm by phone, and you review and download everything in your own Content Hub. <a href="#about" style="color:var(--sage)">More about us and who we have worked with</a></p>
       </div>
       <div class="ct">
         <span class="eyebrow">Get in touch</span>
@@ -800,7 +909,7 @@ footer .f a.fc:hover{color:var(--cream)}
     badge:'All videos',pk:'Packages',book:'Your listing, next on the wall.',second:'Book a shoot',first:'Everything we have made'},keysOf(function(){return true;}));
   var ORDER=['skyway','pinnacle','solo','all'];
   /* a page for each agent: reelestatemedia.com/#zain-merchant. Open to everyone, like the reels themselves. */
-  var AG={},TAKEN={partner:1,profiles:1,book:1,packages:1,library:1,about:1};
+  var AG={},TAKEN={partner:1,profiles:1,book:1,packages:1,library:1,about:1,how:1,photos:1,faq:1,hubshow:1,contact:1};
   LIB.forEach(function(x){var r=R[x.k];if(!r.as||P[r.as]||TAKEN[r.as])return;(AG[r.as]=AG[r.as]||{name:x.a,co:CO[x.co]||x.co,home:x.co==='S'?'skyway':x.co==='P'?'pinnacle':'solo',keys:[]}).keys.push(x.k);});
   Object.keys(AG).forEach(function(s){var a=AG[s],ini=a.name.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
     profile(s,{label:a.name,mark:ini,bg:'#141C18',fg:'#F4EFE4',line:'#3B4A43',locked:false,dl:false,agent:true,home:'All reels',
@@ -959,10 +1068,10 @@ footer .f a.fc:hover{color:var(--cream)}
   document.addEventListener('click',function(e){if($('agp')&&!$('agp').hidden&&!e.target.closest('.agw'))agopen(false);});
 
   /* ---------- screens + routes ---------- */
-  function show(id){['picker','login','hub'].forEach(function(s){$(s).hidden=s!==id;});
+  function show(id){['picker','login','hub','aboutpg'].forEach(function(s){$(s).hidden=s!==id;});
     if(id!=='hub'){$('strip').querySelectorAll('video').forEach(function(v){v.pause();});}
     window.scrollTo(0,0);if(id==='picker'&&typeof vroll==='function')vroll();}
-  var after=null;
+  var after=null,SECS={book:1,packages:1,library:1,how:1,photos:1,faq:1,hubshow:1,contact:1};
   var seen='',AKA=/*AKA*/{"tejvir-dhuga":"tejvir-dhugga"}/*END-AKA*/;   // old agent page links after a rename: old name -> new name
   function route(){var k=(location.hash||'').replace('#','');
     if(!P[k]&&AKA[k]&&P[AKA[k]]){location.replace('#'+AKA[k]);return;}
@@ -981,10 +1090,23 @@ footer .f a.fc:hover{color:var(--cream)}
       if(!p.agent)back2=null;show('hub');hub(k);if(seen!==k){seen=k;track('view',k);}
       if(after){var a=after;after=null;setTimeout(function(){go(a);},60);}
       return;}
-    if(k==='book'||k==='packages'||k==='library'||k==='about'){if(state.profile&&!$('hub').hidden){return;} after=k;location.hash='solo';return;}
+    if(k==='about'){back2=null;document.title='About us | Reel Estate Media';show('aboutpg');if(seen!=='about'){seen='about';track('view','about');}return;}
+    if(SECS[k]){if(state.profile&&!$('hub').hidden){return;} after=k;location.hash='solo';return;}
     back2=null;show('picker');if(seen!=='picker'){seen='picker';track('view','picker');}}
   function go(id){var el=$(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
   window.addEventListener('hashchange',route);
+  /* ---------- top menu ---------- */
+  function tclose(){$('tnav').classList.remove('open');$('tmenu').setAttribute('aria-expanded','false');}
+  $('tmenu').addEventListener('click',function(){var o=$('tnav').classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-nav]');
+    if(!a){if(!e.target.closest('#tnav'))tclose();return;}
+    var id=a.getAttribute('data-nav');tclose();
+    if(id==='about')return;                       // its own page: the link's #about does the work
+    e.preventDefault();
+    if(state.profile&&!$('hub').hidden){go(id);return;}
+    after=id;location.hash='solo';});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')tclose();});
   /* ---------- partner sign-in (Supabase) ---------- */
   function lerr(t){var el=$('lerr');el.textContent=t||'';el.hidden=!t;}
   function busy(on){$('lgo').disabled=on;$('lgo').textContent=on?'One moment\u2026':(recover?'Save new password':'Sign in');}
