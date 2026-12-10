@@ -419,6 +419,9 @@ footer .f a.fc:hover{color:var(--cream)}
 .hs .ph small{display:block;text-align:center;margin-top:10px;font-size:12px;color:var(--mute)}
 .shots{margin-top:32px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .shots img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:#1a211d}
+.lshots{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lshots img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;background:#1a211d}
+@media(max-width:700px){.lshots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .blk .after{margin-top:18px;font-size:14px;color:var(--mute);max-width:70ch}
 .qa{margin-top:28px;border-top:1px solid var(--line);max-width:860px}
 .qa details{border-bottom:1px solid var(--line)}
@@ -731,7 +734,17 @@ footer .f a.fc:hover{color:var(--cream)}
   <section class="blk" id="photos">
     <div>
       <span class="eyebrow">Not only video</span>
-      <h2 class="serif">Headshots from our studio.</h2>
+      <h2 class="serif">Listing photos that sell the home.</h2>
+      <div class="lshots">
+        <img loading="lazy" decoding="async" alt="8 Eglinton Ave E, Toronto: twilight exterior of the tower" src="media/photos/egl1.jpg">
+        <img loading="lazy" decoding="async" alt="8 Eglinton Ave E, Toronto: building lobby" src="media/photos/egl2.jpg">
+        <img loading="lazy" decoding="async" alt="8 Eglinton Ave E, Toronto: kitchen and living area" src="media/photos/egl3.jpg">
+        <img loading="lazy" decoding="async" alt="8 Eglinton Ave E, Toronto: living room" src="media/photos/egl4.jpg">
+        <img loading="lazy" decoding="async" alt="8 Eglinton Ave E, Toronto: bedroom" src="media/photos/egl5.jpg">
+        <img loading="lazy" decoding="async" alt="8 Eglinton Ave E, Toronto: balcony view" src="media/photos/egl6.jpg">
+      </div>
+      <p class="after">8 Eglinton Ave E, Toronto. HDR listing photos with a twilight exterior, shot and edited by us.</p>
+      <h2 class="serif" style="margin-top:64px">Headshots from our studio.</h2>
       <div class="shots">
         <img loading="lazy" decoding="async" alt="Studio headshot of an agent" src="media/photos/hs1.jpg">
         <img loading="lazy" decoding="async" alt="Studio headshot of an agent" src="media/photos/hs2.jpg">
