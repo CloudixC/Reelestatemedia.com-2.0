@@ -282,7 +282,7 @@ dialog#player::backdrop{background:#050806}
 @media(max-width:860px){
   #picker header,#login header{padding:18px 20px}
   #picker .wall{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}.tile{min-width:0}
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:22px 24px}.tile{min-width:0}
   .tile .sq{width:100%;max-width:132px;height:auto;aspect-ratio:1;font-size:38px;border-radius:16px}
   .tile{font-size:14px}
   .pick{justify-content:flex-start;padding-top:8vh}
@@ -538,7 +538,7 @@ footer .f a.fc:hover{color:var(--cream)}
     <h1 class="serif">Who's watching?</h1>
     <p class="lead">We film reels, listing video and photos for real estate agents and brokerages. Pick a profile to see the work. Partner brokerages sign in to their own private library.</p>
     <div class="tiles" id="tiles"></div>
-    <a class="cta" href="#solo" data-book>Not a partner yet? Book a shoot</a>
+    <a class="cta" href="#all" data-book>Not a partner yet? Book a shoot</a>
     <div class="views" id="views">
       <div class="vrow"><b data-total>511,833</b><span>views</span></div>
       <small>across Instagram, on <i data-count>133</i> reels we have shot and edited</small>
@@ -903,14 +903,12 @@ footer .f a.fc:hover{color:var(--cream)}
     badge:'RE/MAX Skyway · Private',pk:'Your packages',book:'Book your office’s next shoot.',second:'Browse downloads',first:'Made for RE/MAX Skyway'},keysOf(function(x){return x.co==='S';}));
   profile('pinnacle',{label:'Royal LePage Pinnacle',mark:'RP',logo:'logo-pinnacle.png',bg:'#000',fg:'#F4EFE4',line:'#2B3832',locked:true,dl:true,note:'PARTNER SIGN-IN',
     badge:'Royal LePage Pinnacle · Private',pk:'Your packages',book:'Book your office’s next shoot.',second:'Browse downloads',first:'Made for Royal LePage Pinnacle'},keysOf(function(x){return x.co==='P';}));
-  profile('solo',{label:'Solo agents',mark:'SA',bg:'#F4EFE4',fg:'#18201C',line:'#F4EFE4',locked:false,dl:false,note:'OPEN TO ALL',
-    badge:'Solo agents',pk:'Packages',book:'Your listing, next on the wall.',second:'Book a shoot',first:'Made for independent agents'},keysOf(function(x){return x.co!=='S'&&x.co!=='P';}));
-  profile('all',{label:'All videos',mark:'▶',bg:'#141C18',fg:'#F4EFE4',line:'#3B4A43',locked:false,dl:false,note:'FULL LIBRARY',home:'All videos',
-    badge:'All videos',pk:'Packages',book:'Your listing, next on the wall.',second:'Book a shoot',first:'Everything we have made'},keysOf(function(){return true;}));
-  var ORDER=['skyway','pinnacle','solo','all'];
+  profile('all',{label:'The Screening Room',mark:'▶',bg:'#141C18',fg:'#F4EFE4',line:'#3B4A43',locked:false,dl:false,note:'EVERY REEL, OPEN TO ALL',home:'Home',
+    badge:'The Screening Room',pk:'Packages',book:'Your listing, next on the wall.',second:'Book a shoot',first:'Everything we have made'},keysOf(function(){return true;}));
+  var ORDER=['skyway','pinnacle','all'];
   /* a page for each agent: reelestatemedia.com/#zain-merchant. Open to everyone, like the reels themselves. */
-  var AG={},TAKEN={partner:1,profiles:1,book:1,packages:1,library:1,about:1,how:1,photos:1,faq:1,hubshow:1,contact:1};
-  LIB.forEach(function(x){var r=R[x.k];if(!r.as||P[r.as]||TAKEN[r.as])return;(AG[r.as]=AG[r.as]||{name:x.a,co:CO[x.co]||x.co,home:x.co==='S'?'skyway':x.co==='P'?'pinnacle':'solo',keys:[]}).keys.push(x.k);});
+  var AG={},TAKEN={partner:1,solo:1,profiles:1,book:1,packages:1,library:1,about:1,how:1,photos:1,faq:1,hubshow:1,contact:1};
+  LIB.forEach(function(x){var r=R[x.k];if(!r.as||P[r.as]||TAKEN[r.as])return;(AG[r.as]=AG[r.as]||{name:x.a,co:CO[x.co]||x.co,home:x.co==='S'?'skyway':x.co==='P'?'pinnacle':'all',keys:[]}).keys.push(x.k);});
   Object.keys(AG).forEach(function(s){var a=AG[s],ini=a.name.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
     profile(s,{label:a.name,mark:ini,bg:'#141C18',fg:'#F4EFE4',line:'#3B4A43',locked:false,dl:false,agent:true,home:'All reels',
       badge:a.name+' · '+a.co,pk:'Packages',book:'Want reels like these?',second:'Copy link to this page',first:'Reels with '+a.name},a.keys);});
@@ -933,7 +931,7 @@ footer .f a.fc:hover{color:var(--cream)}
   var LIBS=['skyway','pinnacle'],PARTNER={label:'Partner sign-in',note:'PRIVATE LIBRARY',bg:'#000',fg:'#F4EFE4',line:'#2B3832',locked:true,
     mark:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>'};
   function mine(){return LIBS.filter(function(l){return unlocked[l];})[0]||'';}   // the office library this visitor has open, if any
-  $('tiles').innerHTML=['partner','solo','all'].map(function(k){var p=P[k]||PARTNER;
+  $('tiles').innerHTML=['partner','all'].map(function(k){var p=P[k]||PARTNER;
     return '<a class="tile" href="#'+k+'"><span class="sq" style="background:'+p.bg+';color:'+p.fg+';border-color:'+p.line+'">'+
       (k==='all'?'<img alt="" src="'+M+p.tile+'.jpg">':'')+(p.logo?'<img class="lg" alt="'+esc(p.label)+' logo" src="'+M+p.logo+'">':'<span>'+p.mark+'</span>')+(p.locked&&P[k]?LOCK:'')+'</span><span>'+esc(p.label)+'</span><small>'+p.note+'</small></a>';
   }).join('');
@@ -1047,7 +1045,7 @@ footer .f a.fc:hover{color:var(--cream)}
   function hostOf(k){var h=AG[k]&&AG[k].home;return h&&P[h]&&P[h].locked&&unlocked[h]?h:null;}   // the office library this agent belongs to, if this visitor has it open
   function abar(k){var p=P[k],el=$('abar'),scope=p.agent?AG[k].home:k,back='';
     agl=Object.keys(AG).filter(function(s){return scope==='all'||AG[s].home===scope;}).map(function(s){return {s:s,n:AG[s].name,c:AG[s].keys.length};}).sort(function(a,b){return a.n.localeCompare(b.n);});
-    if(p.agent){var h=hostOf(k)||(AG[k].home==='solo'?'solo':'all');back='<a class="navb back" href="#'+h+'">'+ARW+'Back to '+esc(P[h].label)+'</a>';}
+    if(p.agent){var h=hostOf(k)||'all';back='<a class="navb back" href="#'+h+'">'+ARW+'Back to '+esc(P[h].label)+'</a>';}
     var menu=agl.length>(p.agent?1:0),ah=p.agent&&AG[k].home,sign='';
     var ask=!(ah&&P[ah]&&P[ah].locked&&!unlocked[ah]);document.querySelectorAll('.agsign').forEach(function(b){b.hidden=ask;});   // an agent's page: their office signs in to download
     el.hidden=!(back||menu||sign);
@@ -1074,6 +1072,7 @@ footer .f a.fc:hover{color:var(--cream)}
   var after=null,SECS={book:1,packages:1,library:1,how:1,photos:1,faq:1,hubshow:1,contact:1};
   var seen='',AKA=/*AKA*/{"tejvir-dhuga":"tejvir-dhugga"}/*END-AKA*/;   // old agent page links after a rename: old name -> new name
   function route(){var k=(location.hash||'').replace('#','');
+    if(k==='solo'){location.replace('#all');return;}   // the old Solo agents page is now part of The Screening Room
     if(!P[k]&&AKA[k]&&P[AKA[k]]){location.replace('#'+AKA[k]);return;}
     if(dlg&&dlg.open)shut();
     document.title=(P[k]?P[k].label+' | ':'')+'Reel Estate Media'+(P[k]?'':' | Real estate reels, listing video and photos in the GTA');
@@ -1091,7 +1090,7 @@ footer .f a.fc:hover{color:var(--cream)}
       if(after){var a=after;after=null;setTimeout(function(){go(a);},60);}
       return;}
     if(k==='about'){back2=null;document.title='About us | Reel Estate Media';show('aboutpg');if(seen!=='about'){seen='about';track('view','about');}return;}
-    if(SECS[k]){if(state.profile&&!$('hub').hidden){return;} after=k;location.hash='solo';return;}
+    if(SECS[k]){if(state.profile&&!$('hub').hidden){return;} after=k;location.hash='all';return;}
     back2=null;show('picker');if(seen!=='picker'){seen='picker';track('view','picker');}}
   function go(id){var el=$(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
   window.addEventListener('hashchange',route);
@@ -1105,7 +1104,7 @@ footer .f a.fc:hover{color:var(--cream)}
     if(id==='about')return;                       // its own page: the link's #about does the work
     e.preventDefault();
     if(state.profile&&!$('hub').hidden){go(id);return;}
-    after=id;location.hash='solo';});
+    after=id;location.hash='all';});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')tclose();});
   /* ---------- partner sign-in (Supabase) ---------- */
   function lerr(t){var el=$('lerr');el.textContent=t||'';el.hidden=!t;}
